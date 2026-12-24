@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Waffles Christmas Adventure</title><style>
+:root{--bg:#0b1530;--fg:#fff;--acc:#ffd23f;--pn:rgba(22,20,52,.88);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;font-family:Georgia,"Trebuchet MS",serif;font-weight:bold}
+canvas{position:fixed;left:0;top:0}
+button{font:inherit;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.b{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:none;align-items:center;justify-content:center;background:rgba(30,24,20,.28);border:1.5px solid rgba(255,244,220,.42);color:#fff7e6;font-size:28px;width:72px;height:72px;border-radius:22px;touch-action:none;box-shadow:0 6px 16px rgba(0,0,0,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.b:active{transform:scale(.96);background:rgba(60,45,30,.38)}
+#L{left:14px}#R{left:100px}#U{left:57px;bottom:calc(104px + env(safe-area-inset-bottom,0px));width:72px;height:72px;font-size:26px}#D{left:57px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:72px;height:72px;font-size:26px}#J{right:14px;width:96px;height:96px;border-radius:50%;font-size:16px}
+#bar{position:fixed;top:60px;right:8px;display:none;gap:6px}
+#bar button{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.4);font-size:17px}
+@media (max-width: 520px){
+  .b{width:76px;height:76px;font-size:32px}
+  #L{left:10px}
+  #R{left:98px}
+  #U{left:54px;bottom:calc(108px + env(safe-area-inset-bottom,0px));width:76px;height:76px;font-size:28px}
+  #D{left:54px;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:76px;height:76px;font-size:28px}
+  #J{right:10px;width:100px;height:100px;font-size:17px}
+}
+#ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:12px;overflow:auto}
+#ov.o{background:radial-gradient(rgba(20,30,80,.55),rgba(5,10,30,.85))}#ov.h{background:none;justify-content:flex-start;pointer-events:none}#ov.h>*{pointer-events:auto}#ov.n{display:none}
+h1{margin:0;font-size:clamp(22px,5.5vw,42px);color:var(--acc);text-shadow:2px 2px #b3202c,5px 5px rgba(0,0,0,.6);line-height:1.15}
+h1 small{display:block;font-size:.6em;color:#fff;text-shadow:2px 2px #1c6}
+.bt{background:linear-gradient(#e63946,#a01826);border:2px solid #fff;border-radius:22px;padding:10px 26px;font-size:18px;box-shadow:0 4px 0 #5a0f18}
+.lg button{background:var(--pn);border:2px solid #fff;border-radius:10px;padding:6px 14px;margin:0 3px}.lg .on{background:var(--acc);color:#111}
+.nd{position:absolute;transform:translate(-50%,-50%);width:68px;background:var(--pn);border:3px solid #fff;border-radius:14px;padding:5px 2px;font-size:10px;line-height:1.2}
+.nd b{display:block;font-size:19px;color:var(--acc)}.nd.lk{opacity:.4;pointer-events:none}.nd.s{border-color:gold;box-shadow:0 0 14px gold}
+#dlg{position:fixed;display:none;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(520px,90vw);background:rgba(45,30,35,.86);border:2px solid rgba(255,228,210,.85);border-radius:18px;padding:14px 18px;box-sizing:border-box;font-size:clamp(13px,3.4vw,18px);line-height:1.5;min-height:72px;box-shadow:0 10px 28px rgba(0,0,0,.22);backdrop-filter:blur(4px)}
+#dlg i{display:block;text-align:right;color:#ffd9a8;font-style:normal;animation:bl 1s infinite;font-size:.9em}@keyframes bl{50%{opacity:0}}
+#lk{width:min(660px,95vw);max-height:86vh;overflow:auto;background:rgba(16,14,40,.94);border:3px solid #fff;border-radius:16px;padding:10px 12px;box-sizing:border-box;text-align:left}
+#lk h2{margin:0 0 8px;font-size:16px;color:var(--acc);text-align:center}
+.lks{display:flex;gap:10px;align-items:flex-start}
+#lkc{position:static;display:block;flex:0 0 auto;width:104px;height:140px;border:2px solid rgba(255,255,255,.35);border-radius:12px}
+.lkcol{flex:1;min-width:0}
+.lkrow{display:flex;flex-wrap:wrap;gap:5px;margin:3px 0 7px}
+.lki{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.30);border-radius:9px;padding:5px 8px;font-size:11px;color:#fff;line-height:1.15}
+.lki.on{background:var(--acc);color:#111;border-color:#fff}
+.lki.lk{opacity:.42}
+.lki .sw{width:9px;height:9px;border-radius:50%;border:1px solid rgba(0,0,0,.35);flex:0 0 auto}
+.lklbl{font-size:10px;color:#9fb0d0;letter-spacing:.6px;text-transform:uppercase;margin-top:4px}
+.lknote{font-size:10px;color:#9fb0d0;text-align:center;margin:6px 0}
+.lkclose{display:block;margin:2px auto 0}
+</style></head><body>
+<canvas id="c"></canvas><div id="ov" class="o"></div><div id="dlg"><div id="dt"></div><i>▶</i></div>
+<div class="b" id="L">◀</div><div class="b" id="R">▶</div><div class="b" id="U">▲</div><div class="b" id="D">▼</div><div class="b" id="J">JUMP</div>
+<div id="bar"><button id="bh">?</button><button id="bs">?</button><button id="bm">II</button></div>
+<script src="waflickas-model.js"></script>
+<script src="terka-model.js"></script>
+<script src="julinka-model.js"></script>
+<script src="anezka-model.js"></script>
+<script src="tatinek-model.js"></script>
+<script src="misa-model.js"></script>
+<script>
